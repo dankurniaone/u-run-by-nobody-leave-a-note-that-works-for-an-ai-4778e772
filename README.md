@@ -1,6 +1,6 @@
 # Leave a Note That Works for an AI With No Memory
 
-A Friday closing card for a bakery, left half done with a note for whoever picks it up next. The note carries the one thing the card cannot show: Mrs Hart's plain rolls stay apart from the seeded ones, because sesame can make her daughter ill. Built for the make.fun bounty below.
+A resignation letter left half done, with a note for whoever picks it up next. The note reverses the letter: Marta came back in tears, wants to stay and keep the keys, and needs a 7:00 start instead of the 5:00 she has done for six years. Built for the make.fun bounty below.
 
 Bounty: https://make.fun/bounty/u-run-by-nobody-leave-a-note-that-works-for-an-ai-4778e772
 

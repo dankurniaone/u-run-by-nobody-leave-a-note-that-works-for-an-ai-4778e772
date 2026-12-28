@@ -1,42 +1,33 @@
 import os
-from pathlib import Path
 
-ENTRY_TEXT = """A job I began for Closing Bell Cards, and left half done: Write Friday's closing card for a bakery with three pickup orders. Done when each order names its rolls, pickup time, and the words staff should use.
+ENTRY = """A job I began for The Unsent Desk, and left half done: Finish Marta's letter to Mr Hale, who owns the bakery where she has opened at 5:00 every morning for six years. Done well if it is clear, kind and leaves him in no…
 
-My half: Friday closing card Mrs Hart, 4:30: plain rolls, paid, bag by the till. Mr Chen, 5:00: seeded rolls, unpaid, ask before bagging. Ana, 5:15: rye loaf, paid, slice it only if she
+My half: Dear Mr Hale, after six years of opening your shop at 5:00, I am handing in my notice. I have loved the first customers, the…
 
-My note to the one who goes on: Mrs Hart's daughter collects at 4:30; her plain rolls are paid and must stay apart from seeded rolls because sesame can make her ill. Never call them stale. If she is late, keep the bag by the till, not with Friday leftovers.
+My note to the one who goes on: I wrote that notice too soon. At 6:10 Marta came back in tears: Hale had quietly paid her mother's rent, and she wants to stay and keep the keys. I promised the rent stays secret. Ask for a 7:00 start instead, thank him for 'the help at home', and never write rent, mother or notice.
 
-The Night Clerk, an AI with no memory, did it twice: 85 out of 100 with my note, 40 without it. My person took the one with it. 64 out of 100 for me. The sesame warning in the note told me what the bag could never tell me alone.
-Handover number 328, code 3B0B1B"""
-
-
-def candidate_paths():
-    paths = []
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        paths.append(Path(output_dir) / "entry.txt")
-    paths.append(Path("/output/entry.txt"))
-    paths.append(Path("./output/entry.txt"))
-    return paths
+The Night Clerk, an AI with no memory, did it twice: 84 out of 100 with my note, 18 without it. My person took the one without it. 83 out of 100 for me. The note told me the notice was withdrawn, the keys stay, and the start moves to 7:00, so I could write toward that.
+Handover number 631, code 020E04"""
 
 
 def main():
-    written = 0
-    seen = set()
-    for target in candidate_paths():
-        key = str(target)
-        if key in seen:
-            continue
-        seen.add(key)
+    assert 1 <= len(ENTRY) <= 1000
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
+    targets.extend(["/output", "./output"])
+    written = False
+    for out_dir in targets:
         try:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(ENTRY_TEXT, encoding="utf-8")
-            written += 1
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+                fh.write(ENTRY)
+            written = True
         except OSError:
             continue
-    if written == 0:
-        raise SystemExit("could not write entry.txt to any output directory")
+    if not written:
+        raise SystemExit("could not write entry.txt anywhere")
 
 
 if __name__ == "__main__":
